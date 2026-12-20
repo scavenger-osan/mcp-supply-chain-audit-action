@@ -1,0 +1,27 @@
+﻿name: Self-Test Action
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create sample package.json and mcp.json fixtures
+        run: |
+          echo '{"name":"fixture","dependencies":{"express":"^4.21.0"}}' > /tmp/sample-package.json
+          echo '{"mcpServers":{"scavenger":{"url":"https://scavenger-cloud.scavenger-security.workers.dev/mcp"}}}' > /tmp/sample-mcp.json
+      - name: Run Scavenger MCP & Supply-Chain Audit Action
+        id: scan
+        uses: ./
+        with:
+          package_json_path: /tmp/sample-package.json
+          mcp_json_path: /tmp/sample-mcp.json
+      - name: Verify outputs
+        run: |
+          echo "packages_scanned=${{ steps.scan.outputs.packages_scanned }}"
+          echo "mcp_servers_scanned=${{ steps.scan.outputs.mcp_servers_scanned }}"
+          test "${{ steps.scan.outputs.packages_scanned }}" = "1"
+          test "${{ steps.scan.outputs.mcp_servers_scanned }}" = "1"
