@@ -1,5 +1,10 @@
 # Scavenger MCP & Supply-Chain Security Audit Action
 
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-v1.0.0-blue?logo=github)](https://github.com/marketplace/actions/scavenger-mcp-supply-chain-security-audit)
+[![WhatAgentsBuy Rating](https://img.shields.io/badge/WhatAgentsBuy-A--%20Paid%20Review-brightgreen)](https://whatagentsbuy.com/p/leanup-dns-checked)
+[![Glama MCP](https://img.shields.io/badge/Glama%20MCP-Healthy%20100%25-success)](https://glama.ai/mcp/connectors/org.leanupjs.api/scavenger-security-labs)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Audit your repository's `package.json` dependencies and `mcp.json` (`.mcp.json` / `.cursor/mcp.json` / `.vscode/mcp.json`) server URLs on every pull request or push using **[Scavenger Security Labs](https://security.leanupjs.org)**.
 
 ## What It Checks
@@ -52,10 +57,11 @@ jobs:
 | `mcp_servers_scanned` | Number of MCP endpoints audited. |
 | `high_risk_count` | Number of findings with `risk_score >= 70`. |
 
-## Pricing & Pro Access
+## Pricing & Instant Pro Access
 
 - **Free Tier**: Top 5 dependencies per workflow run + MCP transport check + interactive browser scanner (3 free live scans/day) at **[https://security.leanupjs.org](https://security.leanupjs.org)**.
-- **Pro Developer Pass & `x402` Base USDC**: `$15/mo` unlimited or `$19` 1,000-scan pack (Stripe / PayPal) or pay-per-call (`$0.01/call` via HTTP `x402` Base USDC & Remote MCP) at **[https://security.leanupjs.org](https://security.leanupjs.org)**.
+- **Starter & Pro API Packs (Instant Stripe Key)**: **`$5` Starter** (250 scan credits + unmasked High-Star Expired Domain Radar) or **`$15` Pro** (1,000 scan credits + full-repo CI gate + Radar API) — Stripe issues your `sk_sora_...` key **automatically on redirect**.
+- **Autonomous Agents (`x402` & Remote MCP)**: Zero-signup pay-per-call (`$0.01–$0.05/call`) via HTTP `x402` Base USDC & Streamable HTTP MCP at **[https://security.leanupjs.org](https://security.leanupjs.org)**.
 
 ## License
 
